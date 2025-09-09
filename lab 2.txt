@@ -1,0 +1,50 @@
+import random
+
+# A10 массивін 10 кездейсоқ санмен толтырамыз
+A10 = [random.uniform(-10, 10) for _ in range(10)]
+print("A10 массиві:", A10)
+
+# Теріс сандар мен оң сандарды бөліп аламыз
+negative_elements = [x for x in A10 if x < 0]
+positive_elements = [x for x in A10 if x > 0]
+
+# Теріс сандардың орташа арифметикалық мәні
+if negative_elements:
+    average_negative = sum(negative_elements) / len(negative_elements)
+else:
+    average_negative = None
+
+# Оң сандардың ең кіші мәні
+if positive_elements:
+    min_positive = min(positive_elements)
+else:
+    min_positive = None
+
+print(f"Теріс сандардың орташа арифметикалық мәні: {average_negative}")
+print(f"Оң сандардың ең кіші мәні: {min_positive}")
+
+
+import numpy as np
+
+# 4x4 өлшеміндегі массивті кездейсоқ толтырамыз
+A = np.random.randint(-10, 10, size=(4, 4))
+print("A массиві:\n", A)
+
+# Негізгі диагональдан жоғары орналасқан элементтерді табамыз
+elements_above_diagonal = [A[i, j] for i in range(4) for j in range(i) if j < i]
+max_above_diagonal = max(elements_above_diagonal) if elements_above_diagonal else None
+
+print(f"Негізгі диагональдан жоғары элементтердің ең үлкен мәні: {max_above_diagonal}")
+
+
+
+A10 массиві: [-7.238177935717986, 3.7957963508544583, -1.101416560113727, 8.912515276148034, -9.679491706505927, 1.2421270229178277, 5.603777233424545, -0.3140899422093685, -8.023579259302073, 4.287362372415263]
+Теріс сандардың орташа арифметикалық мәні: -6.090709492682167
+Оң сандардың ең кіші мәні: 1.2421270229178277
+
+A массиві:
+ [[-7  7  9  9]
+ [-1  5  9  1]
+ [-2 -5  2  9]
+ [-7  4 -3 -3]]
+Негізгі диагональдан жоғары элементтердің ең үлкен мәні: 9
